@@ -25,39 +25,44 @@ export function FilterSection({ name, onNameChange, type, onTypeChange }: Filter
       <button
         type="button"
         onClick={() => setOpen(!open)}
-        className="flex items-center justify-between w-full px-4 py-3 text-sm font-semibold text-[#1A1918]"
+        className="flex items-center justify-between w-full px-4 lg:px-6 py-3 lg:py-4 text-sm lg:text-base font-semibold text-[#1A1918]"
       >
         Filtros
         <ChevronDown
           className={cn(
-            "size-4 text-[#6D6C6A] transition-transform",
+            "size-4 lg:size-5 text-[#6D6C6A] transition-transform",
             open && "rotate-180",
           )}
         />
       </button>
 
       {open && (
-        <div className="flex flex-col gap-3 px-4 pb-4">
-          <Input.Root>
-            <Input.Icon icon={Search} className="text-[#9C9B99]" />
-            <Input
-              placeholder="Buscar por nome"
-              value={name}
-              onChange={(e) => onNameChange(e.target.value)}
-            />
-          </Input.Root>
-
-          <Select
-            value={type}
-            onChange={(e) => onTypeChange(e.target.value)}
-          >
-            <option value="">Todos os tipos</option>
-            {POKEMON_TYPES.map((t) => (
-              <option key={t} value={t}>
-                {t.charAt(0).toUpperCase() + t.slice(1)}
-              </option>
-            ))}
-          </Select>
+        <div className="flex flex-col lg:flex-row gap-3 lg:gap-4 px-4 lg:px-6 pb-4 lg:pb-6">
+          <div className="lg:flex-1">
+            <Input.Root className="lg:h-12">
+              <Input.Icon icon={Search} className="text-[#9C9B99] lg:size-5" />
+              <Input
+                placeholder="Buscar por nome"
+                value={name}
+                onChange={(e) => onNameChange(e.target.value)}
+                className="lg:text-base"
+              />
+            </Input.Root>
+          </div>
+          <div className="lg:w-64">
+            <Select
+              value={type}
+              onChange={(e) => onTypeChange(e.target.value)}
+              className="lg:h-12 lg:text-base"
+            >
+              <option value="">Todos os tipos</option>
+              {POKEMON_TYPES.map((t) => (
+                <option key={t} value={t}>
+                  {t.charAt(0).toUpperCase() + t.slice(1)}
+                </option>
+              ))}
+            </Select>
+          </div>
         </div>
       )}
     </div>

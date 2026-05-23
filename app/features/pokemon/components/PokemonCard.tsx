@@ -35,9 +35,9 @@ export function PokemonCard({ pokemon }: PokemonCardProps) {
   const displayName = capitalize(pokemon.name);
 
   return (
-    <div className="flex items-center justify-between rounded-2xl border border-[#E5E4E1] bg-white px-3.5 py-3">
-      <div className="flex items-center gap-3 min-w-0">
-        <div className="size-[52px] rounded-full bg-[#D9EDF9] flex items-center justify-center shrink-0 overflow-hidden">
+    <div className="flex items-center justify-between rounded-2xl border border-[#E5E4E1] bg-white px-3 py-2.5 sm:px-3.5 sm:py-3 lg:px-5 lg:py-4 hover:shadow-md transition-shadow cursor-pointer">
+      <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
+        <div className="size-12 sm:size-[52px] lg:size-[60px] rounded-full bg-[#D9EDF9] flex items-center justify-center shrink-0 overflow-hidden">
           {pokemon.front_default_sprite ? (
             <img
               src={pokemon.front_default_sprite}
@@ -51,11 +51,15 @@ export function PokemonCard({ pokemon }: PokemonCardProps) {
           )}
         </div>
         <div className="flex flex-col gap-0.5 min-w-0">
-          <span className="text-[15px] font-semibold text-[#1A1918] truncate">{displayName}</span>
-          <span className="text-xs font-medium text-[#6D6C6A]">#{displayNumber}</span>
+          <span className="text-[15px] lg:text-base font-semibold text-[#1A1918] truncate">
+            {displayName}
+          </span>
+          <span className="text-xs lg:text-sm font-medium text-[#6D6C6A]">
+            #{displayNumber}
+          </span>
         </div>
       </div>
-      <div className="flex flex-wrap gap-1 shrink-0">
+      <div className="flex flex-wrap gap-1 lg:gap-2 shrink-0">
         {pokemon.types.map((type) => {
           const key = type.toLowerCase();
           return (
